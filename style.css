@@ -1,0 +1,149 @@
+/* CAKE CONTAINER */
+.cake {
+  position: relative;
+  width: 220px;
+  height: 150px;
+  margin: 30px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* BASE CAKE */
+.layer {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ff85a2, #ff4d88);
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* ICING ATAS */
+.icing {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 45px;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+}
+
+/* DRIP (lelehan icing aesthetic) */
+.icing::before,
+.icing::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+/* EFEK TIUP */
+.blow {
+  animation: blowOut 0.5s forwards;
+}
+
+@keyframes blowOut {
+  0% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-60%) scale(1.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(-70%) scale(0.5);
+    opacity: 0;
+  }
+}
+.icing::before {
+  width: 40px;
+  height: 50px;
+  left: 25px;
+  top: 20px;
+}
+
+.icing::after {
+  width: 30px;
+  height: 40px;
+  right: 25px;
+  top: 20px;
+}
+
+/* CANDLE */
+.candle {
+  position: absolute;
+  width: 12px;
+  height: 45px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff,
+    #fff 5px,
+    #ff85a2 5px,
+    #ff85a2 10px
+  );
+  top: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 4px;
+}
+
+/* FLAME (lebih aesthetic) */
+.flame {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle, #fff176, #ff9800, #ff5722);
+  border-radius: 50%;
+  top: -65px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: flicker 0.4s infinite;
+  box-shadow: 0 0 20px rgba(255,140,0,0.8);
+}
+
+/* DECOR (hiasan bulat lucu) */
+.cake::before,
+.cake::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  border-radius: 50%;
+  bottom: 10px;
+}
+
+.cake::before {
+  left: 20px;
+}
+
+.cake::after {
+  right: 20px;
+}
+
+/* ANIMASI */
+@keyframes flicker {
+  0% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.3); opacity: 0.7; }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+body {
+  margin: 0;
+  height: 100vh;
+}
+
+/* INI KUNCI NYA */
+.container {
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center; /* tengah atas-bawah */
+  align-items: center;     /* tengah kiri-kanan */
+
+  text-align: center;
+}
